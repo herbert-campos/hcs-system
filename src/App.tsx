@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+import Conectar from "./pages/Conectar";
+import Privacidade from "./pages/Privacidade";
 
 const GOLD = "#d4af37";
 const GOLD_SOFT = "#f5d76e";
@@ -137,7 +139,7 @@ function linkProjetoStyle(): CSSProperties {
   };
 }
 
-export default function App() {
+function HomePage() {
   return (
     <main style={pageStyle}>
       <div style={innerStyle}>
@@ -250,4 +252,11 @@ export default function App() {
       </div>
     </main>
   );
+}
+
+export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (path === "/conectar") return <Conectar />;
+  if (path === "/privacidade") return <Privacidade />;
+  return <HomePage />;
 }
